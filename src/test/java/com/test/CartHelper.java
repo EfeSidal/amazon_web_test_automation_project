@@ -28,6 +28,7 @@ public class CartHelper {
 
     public void searchProduct(String name) {
         By searchBox =(By.id("twotabsearchtextbox"));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("twotabsearchtextbox")));
         driver.findElement(searchBox).clear();
         driver.findElement(searchBox).sendKeys(name);
         driver.findElement(searchBox).sendKeys(Keys.ENTER);
@@ -71,14 +72,24 @@ public class CartHelper {
     }
 
     public void removeProduct() {
-// Ürünü sil
+
+            By deleteButton = By.xpath("//*[@data-feature-id='item-delete-button']");
+
+            WebElement deleteBtn = wait.until(
+                    ExpectedConditions.elementToBeClickable(deleteButton)
+            );
+            deleteBtn.click();
+            wait.until(ExpectedConditions.invisibilityOfElementLocated(deleteButton));
+
+
+
     }
 
     public boolean isProductInCart(String name) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         List<WebElement> titles = wait.until(
                 ExpectedConditions.presenceOfAllElementsLocatedBy(
-                        By.xpath("//span[@class='a-truncate-full']")
+                        By.xpath("//span[@class='a-truncate-cut']")
                 )
         );
 
